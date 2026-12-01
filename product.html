@@ -8,18 +8,32 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
-    <!-- Kbal -->
-     <header class="header">
-        <div class="logo">
-            <img src="/images/logo.png" alt="Mekong Pack Logo">
-        </div>
+<!-- Kbal -->
+    <header>
+      <a href="#" class="logo">
+        <img src="/images/logo.png" alt="Mekong Pack Logo" />
+      </a>
 
-        <div class="menu">
-            <a href="index.html" >Home</a>
-            <a href="about.html">About</a>
-            <a href="product.html" class="active">Products</a>
-            <a href="contact.html">Contact us</a>
-        </div>
+      <input type="checkbox" id="menu" />
+
+      <button
+        class="open"
+        onclick="document.getElementById('menu').checked = true">☰
+      </button>
+
+      <nav>
+        <button
+          class="close"
+          onclick="document.getElementById('menu').checked = false"
+        >
+          ✕
+        </button>
+
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="product.html">Products</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </header>
 
     <main>

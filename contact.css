@@ -1,47 +1,62 @@
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
- }
-
- body {
-    font-family: 'Montserrat', sans-serif;
-    background: #fff;
- }
- 
-/* kbal */
-.header {
-    width: 100%;
-    height: 63px;
-    background-color: #fff7ed;
-    border-top: 2px solid #333;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
 }
 
-.logo img {
-    width: 180px;
-    height: 53px;
-    object-fit: contain;
-}
-
-.menu {
-    width: 55%;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-}
-
-.menu a {
-    text-decoration: none;
-    color: #ff4b0b;
-    font-size: 16px;
+body {
     font-family: Arial, sans-serif;
+    background: white;
 }
 
-.menu .active {
+/* HEADER */
+header {
+    height: 60px;
+    padding: 0 13% 0 8.7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff7ed;
+}
+
+/* LOGO */
+.logo img {
+    width: 150px;
+}
+
+/* DESKTOP MENU */
+nav {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+    justify-content: space-between;
+    margin-left: 300px;
+}
+
+nav a {
+    text-decoration: none;
+    color: orangered;
+    font-size: 16px;
+}
+
+nav a.active {
     text-decoration: underline;
+}
+
+#menu {
+    display: none;
+}
+
+.open, .close {
+    display: none;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
 }
 
 /* contact */
@@ -639,5 +654,57 @@ img {
     .send-btn:hover {
         box-shadow: none;
         transform: none;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+
+    header {
+        padding: 0 20px;
+    }
+
+    .open {
+        display: block;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+
+        width: 250px;
+        height: 100vh;
+
+        background: #fff7ed;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+
+        gap: 30px;
+        padding: 70px 30px;
+
+        margin-left: 0;
+        transition: 0.4s;
+    }
+
+    nav a {
+        font-size: 18px;
+    }
+
+    .close {
+        display: block;
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        font-size: 25px;
+        cursor: pointer;
+    }
+
+    #menu:checked ~ nav {
+        right: 0;
     }
 }
