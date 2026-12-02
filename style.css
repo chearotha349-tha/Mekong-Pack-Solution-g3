@@ -20,7 +20,6 @@ header {
     justify-content: space-between;
     align-items: center;
     background-color: #fff7ed;
-
     position: -webkit-sticky;
     position: sticky;
     top: 0;
@@ -46,9 +45,6 @@ nav a {
     font-size: 16px;
 }
 
-nav a.active {
-    text-decoration: underline;
-}
 
 #menu {
     display: none;
@@ -134,8 +130,8 @@ h1 {
     color: white;
 }
 
-.white-btn {
-    background-color: white;
+.white-button {
+    background-color: #e5e7eb;
     color: #333;
 }
 
@@ -364,7 +360,7 @@ h1 {
 .section5 {
     width: 100%;
     height: 200px;
-    background-color: #ff913f;
+    background-color: #fff7ed;
     padding: 20px 120px;
 }
 
@@ -387,7 +383,7 @@ h1 {
 
 
 
-
+ /* ah nis products */
 
 .hero-section1{
     width: 100%;
@@ -419,6 +415,7 @@ h1 {
     flex-direction: column;
     gap: 24px;
     padding: 80px 120px;
+    
 }
 .hero-section2 p{
     font-size: 20px;
@@ -442,6 +439,7 @@ h1 {
     flex-direction: column;
     padding: 80px 120px;
     gap: 24px;
+    margin-top: -60px;
 }
 .hero-section3 h2{
     font-size: 32px;
@@ -1978,4 +1976,343 @@ html {
 
 body {
     overflow-x: clip;
+}
+
+
+/* ==============================
+   BUTTON ANIMATIONS
+   Added without changing the design
+================================ */
+
+/* Smooth animation for links and buttons */
+.orange-btn,
+.white-btn,
+.card-btn,
+.btn button,
+.hero-section5 button,
+.hero-section9 button,
+.enquiry-type button,
+.send-btn {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background-color 0.3s ease;
+}
+
+/* Lift and glow when the mouse is over a button */
+.orange-btn:hover,
+.card-btn:hover,
+.btn button:hover,
+.hero-section5 button:hover,
+.hero-section9 button:hover,
+.send-btn:hover,
+.enquiry-type button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(234, 88, 12, 0.25);
+}
+
+/* White button hover */
+.white-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Button presses down when clicked */
+.orange-btn:active,
+.white-btn:active,
+.card-btn:active,
+.btn button:active,
+.hero-section5 button:active,
+.hero-section9 button:active,
+.enquiry-type button:active,
+.send-btn:active {
+    transform: scale(0.96);
+}
+
+/* Ripple animation created by JavaScript */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    transform: scale(0);
+    animation: buttonRipple 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes buttonRipple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .orange-btn,
+    .white-btn,
+    .card-btn,
+    .btn button,
+    .hero-section5 button,
+    .hero-section9 button,
+    .enquiry-type button,
+    .send-btn,
+    .ripple {
+        transition: none;
+        animation: none;
+    }
+}
+
+
+
+/* Make all main website buttons match the Contact section button */
+.orange-btn,
+.white-btn,
+.card-btn,
+.btn button,
+.hero-section5 button,
+.hero-section9 button,
+.send-btn {
+    background-color: #EA580C;
+    color: #fff7ed;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* Make links inside buttons readable */
+button a {
+    color: #fff7ed;
+    text-decoration: none;
+}
+
+/* Same orange glow as the Contact section */
+.orange-btn:hover,
+.white-btn:hover,
+.card-btn:hover,
+.btn button:hover,
+.hero-section5 button:hover,
+.hero-section9 button:hover,
+.send-btn:hover {
+    background-color: #EA580C;
+    box-shadow: 0 0 10px #EA580C, 0 0 20px rgba(234, 88, 12, 0.65);
+    transform: translateY(-3px);
+}
+
+/* Keep the two enquiry options styled like the Contact section */
+.enquiry-type button {
+    border: 1px solid #E5E7EB;
+    background-color: #fff7ed;
+    color: #1F2937;
+    border-radius: 8px;
+}
+
+.enquiry-type .active {
+    background-color: #EA580C;
+    color: #fff7ed;
+    border: 1px solid #EA580C;
+}
+
+.enquiry-type button:hover {
+    box-shadow: 0 0 10px rgba(234, 88, 12, 0.6), 0 0 20px rgba(234, 88, 12, 0.35);
+    transform: translateY(-3px);
+}
+
+/* NAVBAR LINK UNDERLINE ANIMATION */
+nav a {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+}
+
+/* Smooth animated underline */
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 2px;
+    background-color: #EA580C;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+/* Reveal underline on hover, keyboard focus, or active section */
+nav a:hover::after,
+nav a:focus-visible::after,
+nav a.active::after {
+    transform: scaleX(1);
+}
+
+nav a:hover,
+nav a:focus-visible,
+nav a.active {
+    color: #EA580C;
+}
+
+/* Smoothly move links up a little on hover */
+nav a:hover {
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav a,
+    nav a::after {
+        transition: none;
+    }
+}
+
+
+/* PRODUCT SEARCH + FILTER TOOLBAR */
+.product-tools {
+    width: min(1100px, 88%);
+    margin: 0 auto 28px;
+    padding: 0 !important;
+    background: transparent;
+    margin-top: 40px;
+}
+.product-tools-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: 18px;
+}
+.product-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(430px, 100%);
+    min-height: 46px;
+    padding: 0 15px;
+    border: 1.5px solid #e6540d;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(230, 84, 13, .04);
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+.product-search:focus-within {
+    border-color: #e6540d;
+    box-shadow: 0 0 0 4px rgba(230, 84, 13, 0.1);
+}
+.search-icon {
+    color: #e6540d;
+    font-size: 25px;
+    line-height: 1;
+}
+.product-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #292333;
+    font: inherit;
+    font-size: 14px;
+}
+.product-search input::placeholder { color: #1f2937; }
+.clear-search {
+    border: 0;
+    background: transparent;
+    color: #1f2937;
+    font-size: 22px;
+    cursor: pointer;
+}
+.clear-search[hidden] { display: none; }
+.product-sort {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1f2937;
+    font-size: 14px;
+    font-weight: 600;
+}
+.product-sort select {
+    min-width: 190px;
+    min-height: 44px;
+    padding: 0 36px 0 15px;
+    border: 1px solid #e4e0e9;
+    border-radius: 999px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+    cursor: pointer;
+}
+.product-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 38px;
+    padding: 0 15px;
+    border: 1px solid #e5e0eb;
+    border-radius: 999px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.filter-chip:hover:not(:disabled) {
+    border-color: #e6540d;
+    transform: translateY(-1px);
+}
+.filter-chip.active {
+    border-color: #e6540d;
+    background: #e6540d;
+    color: #fff;
+}
+.filter-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(230, 84, 13, .10);
+    color: inherit;
+    font-size: 11px;
+}
+.filter-chip.active .filter-count { background: rgba(255,255,255,.2); }
+.filter-chip:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+.product-result-count {
+    margin: 16px 0 0;
+    color: #77727d;
+    font-size: 13px;
+}
+#product .cards-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+#product .product-card[hidden] { display: none !important; }
+
+@media (max-width: 850px) {
+    #product .cards-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .product-tools { width: 92%; }
+    .product-tools-top { align-items: stretch; flex-direction: column; gap: 13px; }
+    .product-search { width: auto; }
+    .product-sort { justify-content: space-between; }
+    .product-sort select { flex: 1; min-width: 0; }
+    .product-filters { gap: 8px; }
+    .filter-chip { min-height: 36px; padding: 0 12px; font-size: 12px; }
+    #product .cards-container { grid-template-columns: 1fr; }
 }

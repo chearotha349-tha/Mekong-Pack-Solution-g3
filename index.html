@@ -57,7 +57,7 @@
 
             <div class="button-group">
               <a href="#" class="orange-btn">Explore products</a>
-              <a href="#" class="white-btn">Discuss your needs</a>
+              <a href="#" class="white-button">Discuss your needs</a>
             </div>
           </div>
 
@@ -211,7 +211,7 @@
         </div>
       </section>
     </section>
-
+<!-- ah nis products -->
     <section id="product">
       <section class="hero-section1">
         <p class="title">PRODUCT RANGE</p>
@@ -221,19 +221,36 @@
           and quantity so the right options can be discussed.
         </p>
       </section>
-      <section class="hero-section2">
-        <p>Browse by category</p>
-        <div class="btn">
-          <button type="button">Paper bags</button>
-          <button type="button">Cardboard boxes</button>
-          <button type="button">Food containers</button>
-          <button type="button">Protective packaging</button>
+      <section class="hero-section2 product-tools">
+        <div class="product-tools-top">
+          <label class="product-search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="productSearch" type="search" placeholder="Search products..." autocomplete="off" aria-label="Search products" />
+            <button id="clearProductSearch" class="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+          </label>
+          <label class="product-sort">
+            <span>Sort by:</span>
+            <select id="productSort" aria-label="Sort products">
+              <option value="popular">Popular</option>
+              <option value="az">Name: A to Z</option>
+              <option value="za">Name: Z to A</option>
+            </select>
+          </label>
         </div>
+        <div class="product-filters" id="productFilters" aria-label="Filter products by category">
+          <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All <span class="filter-count">0</span></button>
+          <button type="button" class="filter-chip" data-filter="Paper bags" aria-pressed="false">Paper bags <span class="filter-count">0</span></button>
+          <button type="button" class="filter-chip" data-filter="Cardboard boxes" aria-pressed="false">Cardboard boxes <span class="filter-count">0</span></button>
+          <button type="button" class="filter-chip" data-filter="Food containers" aria-pressed="false">Food containers <span class="filter-count">0</span></button>
+          <button type="button" class="filter-chip" data-filter="Protective packaging" aria-pressed="false">Protective packaging <span class="filter-count">0</span></button>
+        </div>
+        <p class="product-result-count" id="productResultCount" aria-live="polite">Showing all products</p>
       </section>
+
       <section class="hero-section3">
-        <h2 class="pack-title">Explore the range</h2>
+        
         <div class="cards-container">
-          <article class="product-card">
+          <article class="product-card" data-category="Protective packaging">
             <div class="card-image-wrapper">
               <img src="/images/1.jpg" />
             </div>
@@ -244,43 +261,43 @@
               Ask about this product
             </button>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-category="Cardboard boxes">
             <div class="card-image-wrapper">
               <img
                 src="/images/2.jpg"
                 alt="Corrugated mailer boxes with dividers"
               />
             </div>
-            <span class="card-tag">Protection</span>
-            <h3 class="card-title">Protective packaging</h3>
+            <span class="card-tag">Boxes</span>
+            <h3 class="card-title">Cardboard boxes</h3>
             <p class="card-description">For wrapping and separating items.</p>
             <button type="button" class="card-btn">
               Ask about this product
             </button>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-category="Cardboard boxes">
             <div class="card-image-wrapper">
               <img
                 src="/images/3.jpg"
                 alt="Stacked flat-pack cardboard boxes"
               />
             </div>
-            <span class="card-tag">Protection</span>
-            <h3 class="card-title">Protective packaging</h3>
+            <span class="card-tag">Boxes</span>
+            <h3 class="card-title">Cardboard boxes</h3>
             <p class="card-description">For wrapping and separating items.</p>
             <button type="button" class="card-btn">
               Ask about this product
             </button>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-category="Food containers">
             <div class="card-image-wrapper">
               <img
                 src="/images/4.jpg"
                 alt="Kraft food trays and wooden cutlery"
               />
             </div>
-            <span class="card-tag">Protection</span>
-            <h3 class="card-title">Protective packaging</h3>
+            <span class="card-tag">Food packaging</span>
+            <h3 class="card-title">Food containers</h3>
             <p class="card-description">For wrapping and separating items.</p>
             <button type="button" class="card-btn">
               Ask about this product
@@ -289,7 +306,7 @@
         </div>
 
         <div class="cards-container">
-          <article class="product-card">
+          <article class="product-card" data-category="Protective packaging">
             <div class="card-image-wrapper">
               <img src="/images/5.jpg" />
             </div>
@@ -300,43 +317,43 @@
               Ask about this product
             </button>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-category="Cardboard boxes">
             <div class="card-image-wrapper">
               <img
                 src="/images/6.jpg"
                 alt="Corrugated mailer boxes with dividers"
               />
             </div>
-            <span class="card-tag">Protection</span>
-            <h3 class="card-title">Protective packaging</h3>
+            <span class="card-tag">Boxes</span>
+            <h3 class="card-title">Cardboard boxes</h3>
             <p class="card-description">For wrapping and separating items.</p>
             <button type="button" class="card-btn">
               Ask about this product
             </button>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-category="Cardboard boxes">
             <div class="card-image-wrapper">
               <img
                 src="/images/7.jpg"
                 alt="Stacked flat-pack cardboard boxes"
               />
             </div>
-            <span class="card-tag">Protection</span>
-            <h3 class="card-title">Protective packaging</h3>
+            <span class="card-tag">Boxes</span>
+            <h3 class="card-title">Cardboard boxes</h3>
             <p class="card-description">For wrapping and separating items.</p>
             <button type="button" class="card-btn">
               Ask about this product
             </button>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-category="Food containers">
             <div class="card-image-wrapper">
               <img
                 src="/images/8.jpg"
                 alt="Kraft food trays and wooden cutlery"
               />
             </div>
-            <span class="card-tag">Protection</span>
-            <h3 class="card-title">Protective packaging</h3>
+            <span class="card-tag">Food packaging</span>
+            <h3 class="card-title">Food containers</h3>
             <p class="card-description">For wrapping and separating items.</p>
             <button type="button" class="card-btn">
               Ask about this product
@@ -345,7 +362,7 @@
         </div>
 
         <div class="cards-container">
-          <article class="product-card">
+          <article class="product-card" data-category="Protective packaging">
             <div class="card-image-wrapper">
               <img src="/images/9.jpg" />
             </div>
@@ -356,43 +373,43 @@
               Ask about this product
             </button>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-category="Cardboard boxes">
             <div class="card-image-wrapper">
               <img
                 src="/images/10.jpg"
                 alt="Corrugated mailer boxes with dividers"
               />
             </div>
-            <span class="card-tag">Protection</span>
-            <h3 class="card-title">Protective packaging</h3>
+            <span class="card-tag">Boxes</span>
+            <h3 class="card-title">Cardboard boxes</h3>
             <p class="card-description">For wrapping and separating items.</p>
             <button type="button" class="card-btn">
               Ask about this product
             </button>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-category="Cardboard boxes">
             <div class="card-image-wrapper">
               <img
                 src="/images/7.jpg"
                 alt="Stacked flat-pack cardboard boxes"
               />
             </div>
-            <span class="card-tag">Protection</span>
-            <h3 class="card-title">Protective packaging</h3>
+            <span class="card-tag">Boxes</span>
+            <h3 class="card-title">Cardboard boxes</h3>
             <p class="card-description">For wrapping and separating items.</p>
             <button type="button" class="card-btn">
               Ask about this product
             </button>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-category="Food containers">
             <div class="card-image-wrapper">
               <img
                 src="/images/1.jpg"
                 alt="Kraft food trays and wooden cutlery"
               />
             </div>
-            <span class="card-tag">Protection</span>
-            <h3 class="card-title">Protective packaging</h3>
+            <span class="card-tag">Food packaging</span>
+            <h3 class="card-title">Food containers</h3>
             <p class="card-description">For wrapping and separating items.</p>
             <button type="button" class="card-btn">
               Ask about this product
@@ -733,8 +750,155 @@
       </div>
     </footer>
 
-    <!-- ADDED: One-page smooth scroll navigation -->
+
     <script>
+      // Product search, category filters, live result count, and sorting.
+      (function () {
+        const productSection = document.querySelector("#product .hero-section3");
+        if (!productSection) return;
+
+        const grids = Array.from(productSection.querySelectorAll(".cards-container"));
+        if (!grids.length) return;
+
+        const mainGrid = grids[0];
+        grids.slice(1).forEach(function (grid) {
+          Array.from(grid.querySelectorAll(".product-card")).forEach(function (card) {
+            mainGrid.appendChild(card);
+          });
+          grid.remove();
+        });
+
+        const cards = Array.from(mainGrid.querySelectorAll(".product-card"));
+        const searchInput = document.getElementById("productSearch");
+        const clearButton = document.getElementById("clearProductSearch");
+        const sortSelect = document.getElementById("productSort");
+        const filters = document.getElementById("productFilters");
+        const resultCount = document.getElementById("productResultCount");
+        let activeCategory = "all";
+
+        const searchableText = function (card) {
+          return [
+            card.querySelector(".card-title")?.textContent,
+            card.querySelector(".card-tag")?.textContent,
+            card.querySelector(".card-description")?.textContent,
+            card.querySelector("img")?.getAttribute("alt")
+          ].join(" ").toLowerCase();
+        };
+
+        const originalOrder = new Map(cards.map((card, index) => [card, index]));
+
+        function updateCounts() {
+          const counts = { all: cards.length };
+          cards.forEach(function (card) {
+            const category = card.dataset.category;
+            counts[category] = (counts[category] || 0) + 1;
+          });
+          filters.querySelectorAll(".filter-chip").forEach(function (chip) {
+            const count = counts[chip.dataset.filter] || 0;
+            chip.querySelector(".filter-count").textContent = count;
+            chip.disabled = chip.dataset.filter !== "all" && count === 0;
+          });
+        }
+
+        function renderProducts() {
+          const query = searchInput.value.trim().toLowerCase();
+          const visible = [];
+
+          cards.forEach(function (card) {
+            const matchesCategory = activeCategory === "all" ||
+              card.dataset.category === activeCategory;
+            const matchesSearch = !query || searchableText(card).includes(query);
+            const show = matchesCategory && matchesSearch;
+            card.hidden = !show;
+            if (show) visible.push(card);
+          });
+
+          const sortMode = sortSelect.value;
+          visible.sort(function (a, b) {
+            if (sortMode === "az") {
+              return a.querySelector(".card-title").textContent.localeCompare(
+                b.querySelector(".card-title").textContent
+              );
+            }
+            if (sortMode === "za") {
+              return b.querySelector(".card-title").textContent.localeCompare(
+                a.querySelector(".card-title").textContent
+              );
+            }
+            return originalOrder.get(a) - originalOrder.get(b);
+          });
+          visible.forEach(card => mainGrid.appendChild(card));
+
+          resultCount.textContent = "Showing " + visible.length + " of " +
+            cards.length + " products";
+          clearButton.hidden = !searchInput.value;
+        }
+
+        filters.addEventListener("click", function (event) {
+          const chip = event.target.closest(".filter-chip");
+          if (!chip || chip.disabled) return;
+          activeCategory = chip.dataset.filter;
+          filters.querySelectorAll(".filter-chip").forEach(function (item) {
+            const active = item === chip;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+          renderProducts();
+        });
+
+        searchInput.addEventListener("input", renderProducts);
+        clearButton.addEventListener("click", function () {
+          searchInput.value = "";
+          searchInput.focus();
+          renderProducts();
+        });
+        sortSelect.addEventListener("change", renderProducts);
+
+        updateCounts();
+        renderProducts();
+      })();
+    </script>
+
+    <!-- Smooth-scroll navigation + active page/section underline -->
+    <script>
+      const navLinks = document.querySelectorAll("nav a");
+      const pageSections = [
+        { id: "home", link: "index.html" },
+        { id: "product", link: "product.html" },
+        { id: "about", link: "about.html" },
+        { id: "contect", link: "contact.html" }
+      ];
+
+      function setActiveLink(href) {
+        navLinks.forEach(function (link) {
+          const isActive = link.getAttribute("href") === href;
+          link.classList.toggle("active", isActive);
+          if (isActive) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      // Keep the current section highlighted while the visitor scrolls.
+      function updateActiveLink() {
+        const marker = 100; // just below the sticky header
+        let current = pageSections[0];
+
+        pageSections.forEach(function (section) {
+          const element = section.id === "home"
+            ? document.querySelector(".hero")
+            : document.getElementById(section.id);
+
+          if (element && element.getBoundingClientRect().top <= marker) {
+            current = section;
+          }
+        });
+
+        setActiveLink(current.link);
+      }
+
       document
         .querySelectorAll("nav a, .footer-link a")
         .forEach(function (link) {
@@ -744,16 +908,12 @@
             let target = null;
 
             if (href === "#" || href === "index.html") {
-              if (linkText === "contact") {
-                target = document.getElementById("contect");
-              } else {
-                target = document.body;
-              }
+              target = document.querySelector(".hero");
             } else if (href === "product.html") {
               target = document.getElementById("product");
             } else if (href === "about.html") {
               target = document.getElementById("about");
-            } else if (href === "contact.html") {
+            } else if (href === "contact.html" || linkText === "contact") {
               target = document.getElementById("contect");
             }
 
@@ -761,13 +921,22 @@
               event.preventDefault();
               target.scrollIntoView({ behavior: "smooth", block: "start" });
 
+              const matchingSection = pageSections.find(function (section) {
+                return section.id !== "home" && section.id === target.id;
+              });
+              setActiveLink(matchingSection ? matchingSection.link : "index.html");
+
               const menu = document.getElementById("menu");
-              if (menu) {
-                menu.checked = false;
-              }
+              if (menu) menu.checked = false;
             }
           });
         });
+
+      window.addEventListener("scroll", updateActiveLink, { passive: true });
+      window.addEventListener("load", updateActiveLink);
+      window.addEventListener("resize", updateActiveLink);
+      updateActiveLink();
     </script>
+    <script src="script.js"></script>
   </body>
 </html>
